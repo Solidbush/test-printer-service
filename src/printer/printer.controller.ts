@@ -31,12 +31,21 @@ export class PrinterController {
         return this.printerService.printBuffer(file.buffer, file.originalname);
     }
 
-    @Get('test')
+    @Get('test-with-pdf-to-printer')
     @ApiOperation({
-        summary: 'Печать тестового документа',
+        summary: 'Печать тестового документа с библиоткеой pdf-to-printer',
         description: 'Печатает заранее подготовленный test.pdf',
     })
     printTest(@Query('printer') printer?: string) {
         return this.printerService.printTestDocument(printer);
+    }
+
+    @Get('test-with-ghostscript')
+    @ApiOperation({
+        summary: 'Печать тестового документа c Ghostscript',
+        description: 'Печатает заранее подготовленный test.pdf',
+    })
+    printTestWithGhostscript(@Query('printer') printer?: string) {
+        return this.printerService.printTestDocumentWithGhostscript(printer);
     }
 }

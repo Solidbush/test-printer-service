@@ -1,10 +1,11 @@
 import { Module } from '@nestjs/common';
-import { AppController } from './app.controller';
-import { AppService } from './app.service';
+import {PrinterModule} from "./printer/printer.module";
+import {PrinterController} from "./printer/printer.controller";
+import {PrinterService} from "./printer/printer.service";
 
 @Module({
-  imports: [],
-  controllers: [AppController],
-  providers: [AppService],
+  imports: [PrinterModule],
+  controllers: [PrinterController],
+  providers: [PrinterService],
 })
 export class AppModule {}
